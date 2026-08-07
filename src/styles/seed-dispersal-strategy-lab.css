@@ -1,0 +1,377 @@
+:root {
+  --meadow-bg: #e8f5e9;
+  --meadow-soft: #c8e6c9;
+  --meadow-mid: #3d7a52;
+  --meadow-deep: #1a3d28;
+  --meadow-surface: #f4fbf5;
+  --meadow-ink: #1a3d28;
+  --touch-min: 44px;
+  --focus-ring: 3px solid var(--meadow-mid);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color: var(--meadow-ink);
+  background:
+    radial-gradient(ellipse 120% 80% at 10% 0%, #dcedc8 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 90% 100%, var(--meadow-soft) 0%, transparent 50%),
+    linear-gradient(165deg, var(--meadow-bg) 0%, #f1f8e9 45%, var(--meadow-soft) 100%);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--meadow-mid);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--meadow-deep);
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="dialog"]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.lab-shell {
+  width: min(720px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+
+.lab-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--meadow-deep);
+}
+
+.lab-concept {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  color: var(--meadow-deep);
+}
+
+.lab-intro {
+  margin: 0 0 1.75rem;
+  color: #2e5a3d;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.lab-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding: 0.75rem 1.35rem;
+  border: 2px solid var(--meadow-mid);
+  border-radius: 999px;
+  background: var(--meadow-mid);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.lab-button:hover {
+  background: var(--meadow-deep);
+  border-color: var(--meadow-deep);
+  color: #fff;
+}
+
+.lab-button--ghost {
+  background: var(--meadow-surface);
+  color: var(--meadow-deep);
+}
+
+.lab-button--ghost:hover {
+  background: var(--meadow-soft);
+  color: var(--meadow-deep);
+}
+
+.lab-button--cta {
+  font-size: 1.15rem;
+  padding: 0.9rem 1.75rem;
+}
+
+/* Non-color mode cues (text + border style) */
+.lab-button[data-mode="wind"] {
+  border-style: solid;
+}
+
+.lab-button[data-mode="water"] {
+  border-style: dashed;
+}
+
+.lab-button[data-mode="animal"] {
+  border-style: dotted;
+}
+
+.lab-button[data-mode="pod"] {
+  border-style: double;
+  border-width: 3px;
+}
+
+.mode-label__mark {
+  display: inline-block;
+  margin-right: 0.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.lab-stub {
+  text-align: center;
+}
+
+.lab-stub p {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+/* gi-pulse: subtle aura on primary step CTAs */
+.next-step-label {
+  display: none;
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--meadow-deep);
+}
+
+@keyframes gi-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 122, 82, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(61, 122, 82, 0);
+  }
+}
+
+.gi-pulse {
+  animation: gi-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gi-pulse {
+    animation: none;
+    outline: 3px solid var(--meadow-mid);
+    outline-offset: 4px;
+  }
+
+  .gi-pulse .next-step-label {
+    display: inline;
+  }
+}
+
+/* Update log modal */
+.update-log-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(26, 61, 40, 0.45);
+}
+
+.update-log-dialog {
+  width: min(440px, 100%);
+  max-height: min(80vh, 520px);
+  overflow: auto;
+  padding: 1.25rem 1.35rem 1.5rem;
+  border-radius: 1rem;
+  background: var(--meadow-surface);
+  border: 2px solid var(--meadow-soft);
+  box-shadow: 0 12px 40px rgba(26, 61, 40, 0.18);
+}
+
+.update-log-dialog h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  color: var(--meadow-deep);
+}
+
+.update-log-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.update-log-list li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--meadow-soft);
+}
+
+.update-log-list li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.update-log-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--meadow-mid);
+}
+
+.update-log-body {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Catalog / seed cards */
+.lab-catalog__cards {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 1.75rem;
+}
+
+.seed-card {
+  padding: 1.25rem 1.35rem 1.4rem;
+  border: 2px solid var(--meadow-soft);
+  border-radius: 1rem;
+  background: var(--meadow-surface);
+}
+
+.seed-card__name {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  color: var(--meadow-deep);
+}
+
+.seed-card__clues {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  color: #2e5a3d;
+}
+
+.seed-card__clues li + li {
+  margin-top: 0.35rem;
+}
+
+.seed-card__predict,
+.seed-card__revealed {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.seed-card__mode {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.seed-card__description {
+  margin: 0;
+  color: #2e5a3d;
+}
+
+.seed-card__footnote {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--meadow-mid);
+}
+
+.seed-card__modes {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+
+.seed-card__modes legend {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--meadow-deep);
+}
+
+.seed-card__mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.seed-card__mode-btn {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+}
+
+.seed-card__mode-btn--selected {
+  background: var(--meadow-deep);
+  border-color: var(--meadow-deep);
+}
+
+.seed-card__feedback {
+  margin: 0;
+  color: #6b4a1a;
+  font-weight: 600;
+}
+
+.seed-card__match-ok {
+  margin: 0;
+  color: var(--meadow-mid);
+  font-weight: 700;
+}
+
+.lab-catalog__actions {
+  margin-top: 0.5rem;
+}
+
+.lab-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lab-feedback {
+  margin: 1rem 0 0;
+  color: #6b4a1a;
+  font-weight: 600;
+}
+
+.lab-mission__stack {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
