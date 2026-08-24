@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MODE_LABELS } from './SeedCard'
+import { MODE_LABELS } from '../../data/displayLabels'
 import { distributionLabel } from '../../lib/distributionSummary'
 import {
   formatConditionSummary,
@@ -13,6 +13,19 @@ type StrategyReportProps = {
   payload: StrategyReportPayload
   /** Persist note edits back to sessionStorage when true (default). */
   persistNote?: boolean
+}
+
+function copyWithTextarea(text: string): boolean {
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.setAttribute('readonly', '')
+  textarea.style.position = 'fixed'
+  textarea.style.opacity = '0'
+  document.body.appendChild(textarea)
+  textarea.select()
+  const copied = document.execCommand('copy')
+  textarea.remove()
+  return copied
 }
 
 export function StrategyReport({
@@ -34,10 +47,19 @@ export function StrategyReport({
   async function handleCopy() {
     const text = formatReportText(livePayload)
     try {
-      await navigator.clipboard.writeText(text)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else if (!copyWithTextarea(text)) {
+        throw new Error('clipboard unavailable')
+      }
       setCopyStatus('보고서 내용을 복사했어요.')
     } catch {
-      setCopyStatus('복사에 실패했어요. 다시 시도해 주세요.')
+      try {
+        if (!copyWithTextarea(text)) throw new Error('fallback failed')
+        setCopyStatus('보고서 내용을 복사했어요.')
+      } catch {
+        setCopyStatus('복사에 실패했어요. 다시 시도해 주세요.')
+      }
     }
   }
 

@@ -12,6 +12,7 @@ export function UpdateLogButton() {
     if (!open) return
 
     const previouslyFocused = document.activeElement as HTMLElement | null
+    const trigger = triggerRef.current
     closeRef.current?.focus()
 
     function onKeyDown(event: KeyboardEvent) {
@@ -47,7 +48,7 @@ export function UpdateLogButton() {
       if (previouslyFocused?.isConnected) {
         previouslyFocused.focus()
       } else {
-        triggerRef.current?.focus()
+        trigger?.focus()
       }
     }
   }, [open])

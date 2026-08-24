@@ -6,10 +6,12 @@ import type {
 import {
   CONDITION_KEY_LABELS,
   CONDITION_VALUE_LABELS,
-} from './ConditionPanel'
-import { ZONE_LABELS } from './DispersalMap'
-import { MODE_LABELS } from './SeedCard'
+  CONDITION_ORDER,
+  MODE_LABELS,
+  ZONE_LABELS,
+} from '../../data/displayLabels'
 import { distributionLabel } from '../../lib/distributionSummary'
+import { isStrategyReportPayload } from '../../lib/reportPayloadGuard'
 
 export const REPORT_STORAGE_KEY = 'seed-dispersal-report'
 
@@ -26,15 +28,6 @@ export type StrategyReportPayload = {
   sentences: string[]
   note: string
 }
-
-const CONDITION_ORDER: (keyof DispersalCondition)[] = [
-  'windStrength',
-  'windDirection',
-  'waterFlow',
-  'animalPath',
-  'podElasticity',
-  'obstacleLevel',
-]
 
 function formatConditionValue<K extends keyof DispersalCondition>(
   key: K,
@@ -78,19 +71,21 @@ export function formatReportText(payload: StrategyReportPayload): string {
   return lines.join('\n')
 }
 
-export function saveReportPayload(payload: StrategyReportPayload): void {
-  sessionStorage.setItem(REPORT_STORAGE_KEY, JSON.stringify(payload))
+export function saveReportPayload(payload: StrategyReportPayload): boolean {
+  try {
+    sessionStorage.setItem(REPORT_STORAGE_KEY, JSON.stringify(payload))
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function loadReportPayload(): StrategyReportPayload | null {
   try {
     const raw = sessionStorage.getItem(REPORT_STORAGE_KEY)
     if (!raw) return null
-    const parsed = JSON.parse(raw) as StrategyReportPayload
-    if (!parsed?.seedId || !parsed?.result || !Array.isArray(parsed.sentences)) {
-      return null
-    }
-    return parsed
+    const parsed: unknown = JSON.parse(raw)
+    return isStrategyReportPayload(parsed) ? parsed : null
   } catch {
     return null
   }

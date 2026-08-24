@@ -1,17 +1,8 @@
 import { seedCards } from '../../data/seedCards'
+import { MODE_LABELS, ZONE_LABELS } from '../../data/displayLabels'
 import { describeRun } from '../../lib/accessibilityLabels'
 import { distributionLabel } from '../../lib/distributionSummary'
 import type { DispersalResult, Distribution, Habitat } from '../../types/dispersal'
-import { MODE_LABELS } from './SeedCard'
-
-export const ZONE_LABELS: Record<string, string> = {
-  'zone:windPlain': '바람 평원',
-  'zone:waterEdge': '물가',
-  'zone:downstreamWetland': '하류 습지',
-  'zone:animalTrail': '동물 길',
-  'zone:podGarden': '꼬투리 화단',
-  'zone:offMap': '지도 밖',
-}
 
 const HABITAT_HINTS: Record<Habitat, string> = {
   windPlain: '바람 평원 쪽에 떨어지는지 살펴보세요.',
@@ -125,12 +116,13 @@ export function DispersalMap({ result, habitatHint }: DispersalMapProps) {
 
   return (
     <section className="dispersal-map" aria-label="씨앗 이동 지도">
-      <div className="dispersal-map__grid" role="img" aria-label="모식 지대 지도">
+      <div className="dispersal-map__grid" role="list" aria-label="모식 지대 지도">
         {MAP_ZONES.map(({ token, className }) => {
           const active = landing.has(token)
           return (
             <div
               key={token}
+              role="listitem"
               className={[
                 'dispersal-map__zone',
                 className,

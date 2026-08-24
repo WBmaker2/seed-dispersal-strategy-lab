@@ -4,27 +4,9 @@ import type {
   DispersalResult,
 } from '../types/dispersal'
 import { dispersalResults } from '../data/dispersalResults'
+import { CONDITION_KEYS, makeConditionKey } from './conditionKey'
 
 export const DUAL_VARIABLE_MESSAGE = '무엇 때문에 달라졌는지 알기 어려워요'
-
-const CONDITION_KEYS = [
-  'animalPath',
-  'obstacleLevel',
-  'podElasticity',
-  'waterFlow',
-  'windDirection',
-  'windStrength',
-] as const satisfies ReadonlyArray<keyof DispersalCondition>
-
-export function makeConditionKey(
-  seedId: string,
-  condition: DispersalCondition,
-): string {
-  const parts = [...CONDITION_KEYS]
-    .sort()
-    .map((key) => `${key}=${condition[key]}`)
-  return [seedId, ...parts].join('|')
-}
 
 export function mergeCondition(
   fixed: Partial<DispersalCondition>,

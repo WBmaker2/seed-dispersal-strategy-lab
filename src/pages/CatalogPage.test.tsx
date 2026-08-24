@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { CatalogPage } from './CatalogPage'
 import { seedCards } from '../data/seedCards'
-import { MODE_LABELS } from '../features/seed-dispersal-strategy-lab/SeedCard'
+import { MODE_LABELS } from '../data/displayLabels'
 
 describe('CatalogPage', () => {
   it('keeps mission link locked until all cards are matched', async () => {

@@ -186,6 +186,14 @@ export function useDispersalState(missionId: string) {
   const run = useCallback(() => {
     setState((prev) => {
       if (!mission || !prev.selectedSeedId) return prev
+      if (
+        (mission.kind === 'dispersal' &&
+          prev.step !== 'run' &&
+          prev.step !== 'compare') ||
+        (mission.kind === 'strategy' && prev.step !== 'chooseSeedAndMode')
+      ) {
+        return prev
+      }
       try {
         const result = getDispersalResult(
           mission,
@@ -208,6 +216,7 @@ export function useDispersalState(missionId: string) {
         if (mission.kind === 'strategy' && prev.predictedMode) {
           feedback = judgeStrategyChoice({
             goal: mission.strategyGoal,
+            selectedSeedId: prev.selectedSeedId,
             selectedMode: prev.predictedMode,
             result,
             acceptedComparisons: mission.acceptedComparisons,
@@ -235,6 +244,14 @@ export function useDispersalState(missionId: string) {
         mission.kind === 'strategy' ? STRATEGY_STEPS : DISPERSAL_STEPS
       const index = sequence.indexOf(prev.step as never)
       if (index < 0 || index >= sequence.length - 1) return prev
+      if (
+        mission.kind === 'dispersal' &&
+        ((prev.step === 'observe') ||
+          (prev.step === 'predict' && !prev.predictedMode) ||
+          (prev.step === 'compare' && prev.runs.length < 2))
+      ) {
+        return prev
+      }
       const step = sequence[index + 1] as MissionStep
       return {
         ...prev,
@@ -255,6 +272,7 @@ export function useDispersalState(missionId: string) {
     predictedMode: state.predictedMode,
     condition: state.condition,
     runs: state.runs,
+    comparisonReady: mission?.kind === 'dispersal' && state.runs.length >= 2,
     feedback: state.feedback,
     pulseTarget: state.pulseTarget,
     openClues,

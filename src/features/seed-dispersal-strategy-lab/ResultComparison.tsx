@@ -1,10 +1,10 @@
 import type { DispersalResult } from '../../types/dispersal'
+import { ZONE_LABELS } from '../../data/displayLabels'
 import {
   distanceNotWideReminder,
   distributionLabel,
   shouldShowDistanceNotWideReminder,
 } from '../../lib/distributionSummary'
-import { ZONE_LABELS } from './DispersalMap'
 
 export type LabeledRun = {
   label: string

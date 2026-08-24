@@ -1,14 +1,5 @@
 import type { DispersalCondition, DispersalResult } from '../types/dispersal'
-
-function conditionKey(
-  seedId: string,
-  condition: DispersalCondition,
-): string {
-  const parts = (Object.keys(condition) as (keyof DispersalCondition)[])
-    .sort()
-    .map((key) => `${key}=${condition[key]}`)
-  return [seedId, ...parts].join('|')
-}
+import { makeConditionKey } from '../lib/conditionKey'
 
 function result(
   seedId: string,
@@ -17,7 +8,7 @@ function result(
 ): DispersalResult {
   return {
     seedId,
-    conditionKey: conditionKey(seedId, condition),
+    conditionKey: makeConditionKey(seedId, condition),
     ...data,
   }
 }

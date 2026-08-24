@@ -22,6 +22,7 @@ describe('judgeStrategyChoice', () => {
   it('accepts water mode with downstream wetland landing', () => {
     const judged = judgeStrategyChoice({
       goal: 'goal:reachDownstreamWetland',
+      selectedSeedId: 'waterPouch',
       selectedMode: 'water',
       result: result({
         landingZones: ['zone:waterEdge', 'zone:downstreamWetland'],
@@ -37,6 +38,7 @@ describe('judgeStrategyChoice', () => {
   it('rejects wind mode landing off map', () => {
     const judged = judgeStrategyChoice({
       goal: 'goal:reachDownstreamWetland',
+      selectedSeedId: 'fluffy',
       selectedMode: 'wind',
       result: result({
         seedId: 'fluffy',
@@ -50,5 +52,22 @@ describe('judgeStrategyChoice', () => {
     expect(judged.feedback.length).toBeGreaterThan(0)
     expect(judged.feedback).not.toMatch(/틀렸/)
     expect(judged.feedback).not.toMatch(/폭발/)
+  })
+
+  it('rejects a result that belongs to a different selected seed', () => {
+    const judged = judgeStrategyChoice({
+      goal: 'goal:reachDownstreamWetland',
+      selectedSeedId: 'fluffy',
+      selectedMode: 'water',
+      result: result({
+        seedId: 'waterPouch',
+        landingZones: ['zone:waterEdge', 'zone:downstreamWetland'],
+      }),
+      acceptedComparisons: [...accepted],
+    })
+
+    expect(judged.ok).toBe(false)
+    expect(judged.feedback).not.toContain('goal:')
+    expect(judged.feedback).not.toContain('zone:')
   })
 })

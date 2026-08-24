@@ -2,45 +2,12 @@ import type {
   DispersalCondition,
   DispersalMission,
 } from '../../types/dispersal'
-
-export const CONDITION_KEY_LABELS: Record<keyof DispersalCondition, string> = {
-  windStrength: '바람 세기',
-  windDirection: '바람 방향',
-  waterFlow: '물 흐름',
-  animalPath: '동물 길',
-  podElasticity: '꼬투리 탄성',
-  obstacleLevel: '장애물',
-}
-
-export const CONDITION_VALUE_LABELS: {
-  [K in keyof DispersalCondition]: Record<DispersalCondition[K], string>
-} = {
-  windStrength: { none: '없음', gentle: '약함', strong: '강함' },
-  windDirection: { left: '왼쪽', right: '오른쪽', upwind: '맞바람' },
-  waterFlow: { none: '없음', slow: '느림', fast: '빠름' },
-  animalPath: { short: '짧음', medium: '보통', long: '김' },
-  podElasticity: { low: '낮음', medium: '보통', high: '높음' },
-  obstacleLevel: { none: '없음', some: '있음' },
-}
-
-/** UI-reachable values for each dispersal mission variableKey. */
-export const VARIABLE_OPTIONS: {
-  [K in keyof DispersalCondition]?: DispersalCondition[K][]
-} = {
-  windStrength: ['gentle', 'strong'],
-  waterFlow: ['slow', 'fast'],
-  animalPath: ['short', 'medium', 'long'],
-  podElasticity: ['low', 'medium', 'high'],
-}
-
-const CONDITION_ORDER: (keyof DispersalCondition)[] = [
-  'windStrength',
-  'windDirection',
-  'waterFlow',
-  'animalPath',
-  'podElasticity',
-  'obstacleLevel',
-]
+import {
+  CONDITION_KEY_LABELS,
+  CONDITION_VALUE_LABELS,
+  VARIABLE_OPTIONS,
+  CONDITION_ORDER,
+} from '../../data/displayLabels'
 
 function formatValue<K extends keyof DispersalCondition>(
   key: K,

@@ -5,8 +5,12 @@ import type {
   DispersalResult,
   SeedCard,
 } from '../../types/dispersal'
+import { MODE_LABELS } from '../../data/displayLabels'
 import { DISTRIBUTION_LABELS } from '../../lib/distributionSummary'
-import { MODE_LABELS } from './SeedCard'
+import {
+  buildEvidenceSentences,
+  type EvidenceSelections,
+} from '../../lib/evidenceSentences'
 import { formatConditionSummary } from './reportPayload'
 
 const SHAPE_OPTIONS = [
@@ -16,12 +20,23 @@ const SHAPE_OPTIONS = [
   '탄력 있는 꼬투리 안의',
 ]
 
-type EvidenceSentenceBuilderProps = {
-  seed: SeedCard
-  mode: DispersalMode
-  condition: DispersalCondition
-  result: DispersalResult
-  onChange: (sentences: string[], ready: boolean) => void
+const EXPECTED_SHAPE_BY_MODE: Record<DispersalMode, string> = {
+  wind: '가볍고 솜털처럼 부드러운',
+  water: '공기 주머니가 있는',
+  animal: '갈고리가 달린',
+  pod: '탄력 있는 꼬투리 안의',
+}
+
+const COMPARISON_OPTIONS = [
+  '평균 이동 거리와 분포 모양이 서로 다른 기준이기',
+  '이동 거리가 길면 언제나 넓게 퍼지는 결과이기',
+]
+
+type BlankSelectProps = {
+  label: string
+  value: string
+  options: string[]
+  onChange: (next: string) => void
 }
 
 function BlankSelect({
@@ -29,27 +44,30 @@ function BlankSelect({
   value,
   options,
   onChange,
-}: {
-  label: string
-  value: string
-  options: string[]
-  onChange: (next: string) => void
-}) {
+}: BlankSelectProps) {
   return (
     <select
       className="evidence-builder__select"
       aria-label={label}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(event) => onChange(event.target.value)}
     >
       <option value="">선택</option>
-      {options.map((opt) => (
-        <option key={opt} value={opt}>
-          {opt}
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
         </option>
       ))}
     </select>
   )
+}
+
+type EvidenceSentenceBuilderProps = {
+  seed: SeedCard
+  mode: DispersalMode
+  condition: DispersalCondition
+  result: DispersalResult
+  onChange: (sentences: string[], ready: boolean) => void
 }
 
 export function EvidenceSentenceBuilder({
@@ -59,73 +77,83 @@ export function EvidenceSentenceBuilder({
   result,
   onChange,
 }: EvidenceSentenceBuilderProps) {
-  const shapeOptions = useMemo(() => {
-    const fromSeed = seed.shapeClues.map((c) => c.replace(/요$/, ''))
-    return [...new Set([...SHAPE_OPTIONS, ...fromSeed])]
-  }, [seed])
+  const expected = useMemo(() => {
+    const conditionSummary = formatConditionSummary(condition)
+    return {
+      shape: EXPECTED_SHAPE_BY_MODE[mode],
+      mode: MODE_LABELS[mode],
+      condition: conditionSummary,
+      distance: `${result.meanDistanceUnits}칸`,
+      distribution: DISTRIBUTION_LABELS[result.distribution],
+      seed: seed.name.replace(/\s*씨앗$/, ''),
+      condition2: conditionSummary,
+      comparison: COMPARISON_OPTIONS[0],
+    }
+  }, [condition, mode, result, seed])
 
+  const shapeOptions = useMemo(() => {
+    const fromSeed = seed.shapeClues.map((clue) => clue.replace(/요$/, ''))
+    return [...new Set([...SHAPE_OPTIONS, ...fromSeed, expected.shape])]
+  }, [expected.shape, seed])
   const modeOptions = useMemo(() => Object.values(MODE_LABELS), [])
-  const conditionOptions = useMemo(
-    () => [formatConditionSummary(condition), `물 흐름 ${condition.waterFlow === 'fast' ? '빠름' : '느림'}`],
-    [condition],
-  )
+  const conditionOptions = useMemo(() => [expected.condition], [expected.condition])
   const distanceOptions = useMemo(
-    () => [
-      `${result.meanDistanceUnits}칸`,
-      `${result.maxDistanceUnits}칸`,
-    ],
-    [result],
+    () => [...new Set([expected.distance, `${result.maxDistanceUnits}칸`])],
+    [expected.distance, result.maxDistanceUnits],
   )
   const distributionOptions = useMemo(
     () => Object.values(DISTRIBUTION_LABELS),
     [],
   )
-  const seedNameOptions = useMemo(() => {
-    const short = seed.name.replace(/\s*씨앗$/, '')
-    return [...new Set([short, '이', seed.name])]
-  }, [seed])
+  const seedNameOptions = useMemo(() => [expected.seed], [expected.seed])
+  const comparisonOptions = useMemo(() => COMPARISON_OPTIONS, [])
 
   const [shape, setShape] = useState('')
-  const [modeBlank, setModeBlank] = useState(MODE_LABELS[mode])
-  const [condBlank, setCondBlank] = useState(conditionOptions[0] ?? '')
-  const [distance, setDistance] = useState(distanceOptions[0] ?? '')
-  const [distribution, setDistribution] = useState(
-    DISTRIBUTION_LABELS[result.distribution],
+  const [modeBlank, setModeBlank] = useState('')
+  const [conditionBlank, setConditionBlank] = useState('')
+  const [distance, setDistance] = useState('')
+  const [distribution, setDistribution] = useState('')
+  const [seedBlank, setSeedBlank] = useState('')
+  const [conditionBlank2, setConditionBlank2] = useState('')
+  const [comparison, setComparison] = useState('')
+
+  const selections: EvidenceSelections = useMemo(
+    () => ({
+      shape,
+      mode: modeBlank,
+      condition: conditionBlank,
+      distance,
+      distribution,
+      seed: seedBlank,
+      condition2: conditionBlank2,
+      comparison,
+    }),
+    [
+      comparison,
+      conditionBlank,
+      conditionBlank2,
+      distance,
+      distribution,
+      modeBlank,
+      seedBlank,
+      shape,
+    ],
   )
-  const [seedBlank, setSeedBlank] = useState(seed.name.replace(/\s*씨앗$/, ''))
-  const [condBlank2, setCondBlank2] = useState(conditionOptions[0] ?? '')
+
+  const draft = useMemo(
+    () => buildEvidenceSentences({ selections, expected }),
+    [expected, selections],
+  )
 
   useEffect(() => {
-    const s1 =
-      shape && modeBlank
-        ? `이 씨앗은 ${shape} 모양이라 ${modeBlank} 방식으로 이동할 수 있습니다.`
-        : null
-    const s2 =
-      condBlank && distance && distribution
-        ? `${condBlank} 조건에서 평균 이동 거리가 ${distance}이고, 씨앗은 ${distribution} 모양으로 퍼졌습니다.`
-        : null
-    const s3 =
-      seedBlank && condBlank2
-        ? `이 결과는 ${seedBlank} 가상 씨앗과 ${condBlank2} 조건에서 관찰한 결과입니다.`
-        : null
-
-    const sentences = [s1, s2, s3].filter((s): s is string => Boolean(s))
-    const ready = sentences.length === 3
-    onChange(sentences, ready)
-  }, [
-    shape,
-    modeBlank,
-    condBlank,
-    distance,
-    distribution,
-    seedBlank,
-    condBlank2,
-    onChange,
-  ])
+    onChange(draft.sentences, draft.ready)
+  }, [draft, onChange])
 
   return (
     <section className="evidence-builder" aria-label="근거 문장 조립">
-      <p className="evidence-builder__hint">빈칸을 골라 근거 문장을 완성해 보세요.</p>
+      <p className="evidence-builder__hint">
+        빈칸을 모두 골라 관찰 결과에 맞는 근거 문장 네 개를 완성해 보세요.
+      </p>
 
       <p className="evidence-builder__sentence">
         이 씨앗은{' '}
@@ -148,9 +176,9 @@ export function EvidenceSentenceBuilder({
       <p className="evidence-builder__sentence">
         <BlankSelect
           label="조건"
-          value={condBlank}
+          value={conditionBlank}
           options={conditionOptions}
-          onChange={setCondBlank}
+          onChange={setConditionBlank}
         />{' '}
         조건에서 평균 이동 거리가{' '}
         <BlankSelect
@@ -170,6 +198,17 @@ export function EvidenceSentenceBuilder({
       </p>
 
       <p className="evidence-builder__sentence">
+        가장 멀리 간 조건과 가장 넓게 퍼진 조건은{' '}
+        <BlankSelect
+          label="거리와 분포가 다른 이유"
+          value={comparison}
+          options={comparisonOptions}
+          onChange={setComparison}
+        />{' '}
+        때문에 다를 수 있습니다.
+      </p>
+
+      <p className="evidence-builder__sentence">
         이 결과는{' '}
         <BlankSelect
           label="씨앗 이름"
@@ -180,11 +219,15 @@ export function EvidenceSentenceBuilder({
         가상 씨앗과{' '}
         <BlankSelect
           label="관찰 조건"
-          value={condBlank2}
+          value={conditionBlank2}
           options={conditionOptions}
-          onChange={setCondBlank2}
+          onChange={setConditionBlank2}
         />{' '}
         조건에서 관찰한 결과입니다.
+      </p>
+
+      <p className="evidence-builder__status" role="status">
+        {draft.message ?? '근거 문장 네 개를 완성했어요.'}
       </p>
     </section>
   )

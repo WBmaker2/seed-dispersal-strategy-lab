@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
+import { LabBrandMark } from '../components/LabBrandMark'
+import { LabProgress } from '../components/LabProgress'
 import { StrategyReport } from '../features/seed-dispersal-strategy-lab/StrategyReport'
 import {
   loadReportPayload,
@@ -15,6 +17,15 @@ export function ReportPage() {
 
   return (
     <main className="lab-shell lab-report">
+      <LabBrandMark />
+      <LabProgress
+        steps={[
+          { id: 'catalog', label: '도감' },
+          { id: 'mission', label: '미션' },
+          { id: 'report', label: '보고서' },
+        ]}
+        currentStep="report"
+      />
       <h1 className="lab-title">전략 보고서</h1>
       {payload ? (
         <StrategyReport payload={payload} />

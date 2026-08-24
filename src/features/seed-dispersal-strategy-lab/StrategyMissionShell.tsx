@@ -1,5 +1,10 @@
 import { useCallback, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { LabProgress } from '../../components/LabProgress'
+import {
+  STRATEGY_GOAL_LABELS,
+  STRATEGY_STEP_LABELS,
+} from '../../data/displayLabels'
 import { seedCards } from '../../data/seedCards'
 import { ConditionSummary } from './ConditionSummary'
 import { DispersalMap } from './DispersalMap'
@@ -13,22 +18,15 @@ import {
 import type { useDispersalState } from './useDispersalState'
 import type { DispersalMode, DispersalMission } from '../../types/dispersal'
 
-export const STRATEGY_GOAL_LABELS: Record<string, string> = {
-  'goal:reachDownstreamWetland': '하류 습지에 도달',
-  'goal:spreadMultiPoint': '여러 곳에 퍼짐',
-  'goal:followAnimalTrail': '동물 길 주변에 퍼짐',
-  'goal:farTravel': '멀리 이동',
-}
-
-const STRATEGY_STEP_LABELS: Record<string, string> = {
-  readGoal: '목표 확인',
-  chooseSeedAndMode: '씨앗·방식 선택',
-  showFixedResult: '결과 보기',
-  evidence: '근거',
-  report: '보고서',
-}
-
 const MODE_OPTIONS: DispersalMode[] = ['wind', 'water', 'animal', 'pod']
+
+const STRATEGY_PROGRESS_STEPS = [
+  { id: 'readGoal', label: '목표 확인' },
+  { id: 'chooseSeedAndMode', label: '씨앗·방식' },
+  { id: 'showFixedResult', label: '결과' },
+  { id: 'evidence', label: '근거' },
+  { id: 'report', label: '보고서' },
+] as const
 
 function pulseClass(active: boolean): string {
   return active ? 'lab-button lab-button--cta gi-pulse' : 'lab-button lab-button--ghost'
@@ -61,6 +59,7 @@ export function StrategyMissionShell({
 
   const [sentences, setSentences] = useState<string[]>([])
   const [evidenceReady, setEvidenceReady] = useState(false)
+  const [storageFeedback, setStorageFeedback] = useState<string | null>(null)
 
   const goalLabel =
     STRATEGY_GOAL_LABELS[mission.strategyGoal] ?? mission.strategyGoal
@@ -94,18 +93,25 @@ export function StrategyMissionShell({
   function persistAndGoReport() {
     const payload = buildPayload()
     if (!payload || !evidenceReady) return
-    saveReportPayload(payload)
+    const saved = saveReportPayload(payload)
+    if (!saved) {
+      setStorageFeedback(
+        '이 기기에서 보고서를 잠시 저장할 수 없어요. 문장을 복사해 두거나 저장 공간을 확인해 주세요.',
+      )
+      return
+    }
+    setStorageFeedback(null)
     navigate('/report')
   }
 
   return (
     <>
+      <LabProgress steps={STRATEGY_PROGRESS_STEPS} currentStep={step} />
       <p className="lab-intro" role="status">
         단계: {STRATEGY_STEP_LABELS[step] ?? step}
       </p>
       <p>
         목표: <strong>{goalLabel}</strong>
-        <span className="lab-token"> ({mission.strategyGoal})</span>
       </p>
 
       {step === 'readGoal' ? (
@@ -230,10 +236,10 @@ export function StrategyMissionShell({
               className={pulseClass(
                 evidenceReady && pulseTarget === 'evidence',
               )}
-              onClick={persistAndGoReport}
+              onClick={nextStep}
               disabled={!evidenceReady}
             >
-              전략 보고서 제출
+              근거 작성 완료
               {evidenceReady && pulseTarget === 'evidence' ? (
                 <span className="next-step-label" aria-hidden="true">
                   다음 단계
@@ -252,7 +258,7 @@ export function StrategyMissionShell({
             onClick={persistAndGoReport}
             disabled={!evidenceReady}
           >
-            전략 보고서로
+            전략 보고서 제출
             {pulseTarget === 'report' ? (
               <span className="next-step-label" aria-hidden="true">
                 다음 단계
@@ -265,6 +271,12 @@ export function StrategyMissionShell({
       {feedback ? (
         <p className="lab-feedback" role="status">
           {feedback}
+        </p>
+      ) : null}
+
+      {storageFeedback ? (
+        <p className="lab-feedback" role="status">
+          {storageFeedback}
         </p>
       ) : null}
 

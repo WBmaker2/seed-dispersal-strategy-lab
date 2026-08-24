@@ -1,21 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import type { DispersalMode, SeedCard as SeedCardData } from '../../types/dispersal'
+import { MODE_LABELS, MODE_MARKS } from '../../data/displayLabels'
 import { feedbackRules } from '../../data/feedbackRules'
-
-export const MODE_LABELS: Record<DispersalMode, string> = {
-  wind: '바람',
-  water: '물',
-  animal: '동물',
-  pod: '탄성 꼬투리',
-}
-
-/** Text marks so mode cues are never color-only. */
-export const MODE_MARKS: Record<DispersalMode, string> = {
-  wind: '바',
-  water: '물',
-  animal: '동',
-  pod: '꼬',
-}
 
 const MODE_OPTIONS: DispersalMode[] = ['wind', 'water', 'animal', 'pod']
 
@@ -34,6 +20,8 @@ type SeedCardProps = {
   seed: SeedCardData
   /** When true (or after a correct pick), reveal mode name + description. */
   matched?: boolean
+  /** Pulse only the card that is the learner's current catalog task. */
+  pulse?: boolean
   onMatchedChange?: (matched: boolean) => void
   onCluesOpenedChange?: (opened: boolean) => void
 }
@@ -41,6 +29,7 @@ type SeedCardProps = {
 export function SeedCard({
   seed,
   matched: matchedProp,
+  pulse = true,
   onMatchedChange,
   onCluesOpenedChange,
 }: SeedCardProps) {
@@ -87,7 +76,7 @@ export function SeedCard({
       {!cluesOpen ? (
         <button
           type="button"
-          className="lab-button lab-button--cta gi-pulse"
+          className={`lab-button lab-button--cta${pulse ? ' gi-pulse' : ''}`}
           onClick={openClues}
         >
           씨앗 단서 열기
@@ -99,7 +88,10 @@ export function SeedCard({
         <div className="seed-card__predict">
           <fieldset className="seed-card__modes">
             <legend>이 씨앗의 이동 방식을 고르세요</legend>
-            <div className="seed-card__mode-options" role="group">
+            <div
+              className={`seed-card__mode-options${pulse && !selectedMode ? ' gi-pulse' : ''}`}
+              role="group"
+            >
               {MODE_OPTIONS.map((mode) => (
                 <button
                   key={mode}

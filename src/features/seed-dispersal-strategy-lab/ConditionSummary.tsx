@@ -2,16 +2,8 @@ import type { DispersalCondition } from '../../types/dispersal'
 import {
   CONDITION_KEY_LABELS,
   CONDITION_VALUE_LABELS,
-} from './ConditionPanel'
-
-const CONDITION_ORDER: (keyof DispersalCondition)[] = [
-  'windStrength',
-  'windDirection',
-  'waterFlow',
-  'animalPath',
-  'podElasticity',
-  'obstacleLevel',
-]
+  CONDITION_ORDER,
+} from '../../data/displayLabels'
 
 function formatValue<K extends keyof DispersalCondition>(
   key: K,

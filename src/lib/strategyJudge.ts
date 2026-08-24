@@ -1,16 +1,34 @@
 import type { DispersalMode, DispersalResult } from '../types/dispersal'
 import { feedbackRules } from '../data/feedbackRules'
 
+const STRATEGY_GOAL_RULES: Record<
+  string,
+  { mode: DispersalMode; landingZone: string }
+> = {
+  'goal:reachDownstreamWetland': {
+    mode: 'water',
+    landingZone: 'zone:downstreamWetland',
+  },
+}
+
 export function judgeStrategyChoice(input: {
   goal: string
+  selectedSeedId: string
   selectedMode: DispersalMode
   result: DispersalResult
   acceptedComparisons: string[]
 }): { ok: boolean; feedback: string } {
-  const { selectedMode, result, acceptedComparisons } = input
+  const {
+    goal,
+    selectedSeedId,
+    selectedMode,
+    result,
+    acceptedComparisons,
+  } = input
   const modeToken = `mode:${selectedMode}`
+  const goalRule = STRATEGY_GOAL_RULES[goal]
 
-  const ok = acceptedComparisons.every((token) => {
+  const accepted = acceptedComparisons.every((token) => {
     if (token.startsWith('mode:')) {
       return token === modeToken
     }
@@ -19,6 +37,12 @@ export function judgeStrategyChoice(input: {
     }
     return false
   })
+  const matchesGoal =
+    !goalRule ||
+    (selectedMode === goalRule.mode &&
+      result.landingZones.includes(goalRule.landingZone))
+  const matchesSelectedSeed = result.seedId === selectedSeedId
+  const ok = accepted && matchesGoal && matchesSelectedSeed
 
   if (ok) {
     return { ok: true, feedback: feedbackRules.goodEvidence }

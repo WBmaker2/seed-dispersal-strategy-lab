@@ -52,6 +52,32 @@ describe('useDispersalState', () => {
     expect(result.current.pulseTarget).toBe('condition')
   })
 
+  it('does not skip observe or predict prerequisites', () => {
+    const { result } = renderHook(() => useDispersalState('1'))
+
+    act(() => {
+      result.current.nextStep()
+    })
+    expect(result.current.step).toBe('observe')
+
+    act(() => {
+      result.current.openClues()
+      result.current.nextStep()
+    })
+    expect(result.current.step).toBe('predict')
+  })
+
+  it('does not run a result before the run step', () => {
+    const { result } = renderHook(() => useDispersalState('1'))
+
+    act(() => {
+      result.current.run()
+    })
+
+    expect(result.current.runs).toEqual([])
+    expect(result.current.step).toBe('observe')
+  })
+
   it('setVariable updates only the mission variableKey', () => {
     const { result } = renderHook(() => useDispersalState('1'))
     act(() => {
@@ -84,6 +110,28 @@ describe('useDispersalState', () => {
     expect(result.current.runs[0].seedId).toBe('fluffy')
     expect(result.current.step).toBe('compare')
     expect(result.current.pulseTarget).toBe('compare')
+  })
+
+  it('locks progression after one run and unlocks it after a second run', () => {
+    const { result } = renderHook(() => useDispersalState('1'))
+    act(() => {
+      result.current.openClues()
+      result.current.setPredictedMode('wind')
+      result.current.nextStep()
+      result.current.nextStep()
+      result.current.run()
+    })
+
+    expect(result.current.runs).toHaveLength(1)
+    expect(result.current.comparisonReady).toBe(false)
+
+    act(() => {
+      result.current.setVariable('windStrength', 'strong')
+      result.current.run()
+    })
+
+    expect(result.current.runs).toHaveLength(2)
+    expect(result.current.comparisonReady).toBe(true)
   })
 
   it('reset restores initial dispersal state', () => {

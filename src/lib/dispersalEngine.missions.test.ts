@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { mergeCondition, getDispersalResult } from './dispersalEngine'
 import { dispersalMissions } from '../data/dispersalMissions'
-import { VARIABLE_OPTIONS } from '../features/seed-dispersal-strategy-lab/ConditionPanel'
+import { VARIABLE_OPTIONS } from '../data/displayLabels'
 import { DEFAULT_CONDITION } from '../features/seed-dispersal-strategy-lab/useDispersalState'
-import { nextMissionHref } from '../pages/MissionPage'
+import { nextMissionHref } from './missionNavigation'
 import type { DispersalCondition } from '../types/dispersal'
 
 describe('missions 1–4 end-to-end result coverage', () => {

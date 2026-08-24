@@ -34,6 +34,9 @@ const samplePayload: StrategyReportPayload = {
   },
   sentences: [
     '이 씨앗은 공기 주머니가 있는 모양이라 물 방식으로 이동할 수 있습니다.',
+    '물 흐름 빠름 조건에서 평균 이동 거리가 8칸이고, 씨앗은 한 방향 모양으로 퍼졌습니다.',
+    '가장 멀리 간 조건과 가장 넓게 퍼진 조건은 평균 이동 거리와 분포 모양이 서로 다른 기준이기 때문에 다를 수 있습니다.',
+    '이 결과는 물주머니 가상 씨앗과 물 흐름 빠름 조건에서 관찰한 결과입니다.',
   ],
   note: '',
 }
@@ -44,9 +47,20 @@ describe('reportPayload', () => {
   })
 
   it('saves and loads payload via sessionStorage', () => {
-    saveReportPayload(samplePayload)
+    expect(saveReportPayload(samplePayload)).toBe(true)
     expect(sessionStorage.getItem(REPORT_STORAGE_KEY)).toBeTruthy()
     expect(loadReportPayload()).toEqual(samplePayload)
+  })
+
+  it('returns null for malformed stored data and false when storage is unavailable', () => {
+    sessionStorage.setItem(REPORT_STORAGE_KEY, JSON.stringify({ seedId: 'x' }))
+    expect(loadReportPayload()).toBeNull()
+
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage blocked')
+    })
+    expect(saveReportPayload(samplePayload)).toBe(false)
+    setItem.mockRestore()
   })
 
   it('formatReportText includes seed, mode, distances, and sentences', () => {
@@ -81,6 +95,26 @@ describe('StrategyReport', () => {
 
     await user.click(screen.getByRole('button', { name: '보고서 복사' }))
     expect(writeText).toHaveBeenCalledWith(formatReportText(samplePayload))
+    expect(screen.getByRole('status')).toHaveTextContent('복사했어요')
+  })
+
+  it('falls back to a temporary textarea when the clipboard API is unavailable', async () => {
+    const user = userEvent.setup()
+    const execCommand = vi.fn(() => true)
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: undefined,
+    })
+    Object.defineProperty(document, 'execCommand', {
+      configurable: true,
+      value: execCommand,
+    })
+
+    render(<StrategyReport payload={samplePayload} persistNote={false} />)
+
+    await user.click(screen.getByRole('button', { name: '보고서 복사' }))
+
+    expect(execCommand).toHaveBeenCalledWith('copy')
     expect(screen.getByRole('status')).toHaveTextContent('복사했어요')
   })
 })

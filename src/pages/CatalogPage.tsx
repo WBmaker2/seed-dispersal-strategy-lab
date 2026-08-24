@@ -1,7 +1,15 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { LabBrandMark } from '../components/LabBrandMark'
+import { LabProgress } from '../components/LabProgress'
 import { seedCards } from '../data/seedCards'
 import { SeedCard } from '../features/seed-dispersal-strategy-lab/SeedCard'
+
+const CATALOG_PROGRESS_STEPS = [
+  { id: 'catalog', label: '도감' },
+  { id: 'mission', label: '미션' },
+  { id: 'report', label: '보고서' },
+] as const
 
 export function CatalogPage() {
   const [opened, setOpened] = useState<Record<string, boolean>>({})
@@ -22,9 +30,12 @@ export function CatalogPage() {
   const allReady = seedCards.every(
     (seed) => opened[seed.id] && matched[seed.id],
   )
+  const nextSeedId = seedCards.find((seed) => !matched[seed.id])?.id
 
   return (
     <main className="lab-shell lab-catalog">
+      <LabBrandMark />
+      <LabProgress steps={CATALOG_PROGRESS_STEPS} currentStep="catalog" />
       <h1 className="lab-title">씨앗 이동 방식 도감</h1>
       <p className="lab-intro">
         모양 단서를 살펴본 뒤 이동 방식을 연결해 보세요. 네 장의 카드를 모두
@@ -36,6 +47,7 @@ export function CatalogPage() {
           <SeedCard
             key={seed.id}
             seed={seed}
+            pulse={seed.id === nextSeedId}
             onCluesOpenedChange={(value) => handleOpened(seed.id, value)}
             onMatchedChange={(value) => handleMatched(seed.id, value)}
           />
