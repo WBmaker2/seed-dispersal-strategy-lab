@@ -12,6 +12,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-08-07-seed-dispersal-strategy-lab-design.md` (충돌 시 design > MVP 문서)
 
+> 구현 상태: 초기 MVP는 구현되었고, 2026-08-22 개선 계획의 학습 흐름·안정성·CI·UI 작업까지 반영했습니다. 최신 파일별 실행 순서와 검증 결과는 `docs/superpowers/plans/2026-08-22-seed-dispersal-strategy-lab-improvements.md`에 기록합니다.
+
 ---
 
 ## File map
