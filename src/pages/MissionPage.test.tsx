@@ -26,7 +26,7 @@ describe('MissionPage', () => {
       screen.queryByRole('link', { name: /미션 2으로/ }),
     ).not.toBeInTheDocument()
     expect(
-      screen.getByText(/한 번 더 실행하면 결과를 비교/),
+      screen.getByText(/한 번 더 실행하면 두 결과를 비교/),
     ).toBeInTheDocument()
 
     await user.click(

@@ -8,11 +8,11 @@ import { feedbackRules } from '../../data/feedbackRules'
 const fluffy = seedCards.find((s) => s.id === 'fluffy')!
 
 describe('SeedCard', () => {
-  it('shows shapeClues but keeps mode name hidden until matched', async () => {
+  it('keeps shape clues hidden until the learner opens the card', async () => {
     const user = userEvent.setup()
     render(<SeedCard seed={fluffy} />)
 
-    expect(screen.getByText(fluffy.shapeClues[0])).toBeInTheDocument()
+    expect(screen.queryByText(fluffy.shapeClues[0])).not.toBeInTheDocument()
     expect(screen.queryByText(/이동 방식:/)).not.toBeInTheDocument()
     expect(screen.queryByText(fluffy.description)).not.toBeInTheDocument()
 
@@ -27,6 +27,7 @@ describe('SeedCard', () => {
     expect(
       screen.getByRole('group', { name: '이 씨앗의 이동 방식을 고르세요' }),
     ).toBeInTheDocument()
+    expect(screen.getByText(fluffy.shapeClues[0])).toBeInTheDocument()
     expect(screen.queryByText(/이동 방식:/)).not.toBeInTheDocument()
     expect(screen.queryByText(fluffy.description)).not.toBeInTheDocument()
   })

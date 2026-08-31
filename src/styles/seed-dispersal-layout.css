@@ -24,8 +24,8 @@
 }
 
 .lab-brand__icon circle {
-  fill: #8d6e63;
-  stroke: #5d4037;
+  fill: var(--color-seed-fill);
+  stroke: var(--color-seed-stroke);
   stroke-width: 1.2;
 }
 
@@ -66,7 +66,7 @@
 .lab-progress li[data-current="true"] {
   border-color: var(--meadow-mid);
   background: var(--meadow-mid);
-  color: #fff;
+  color: var(--primitive-white);
   box-shadow: 0 5px 12px rgba(61, 122, 82, 0.18);
 }
 
@@ -104,7 +104,7 @@
   border-radius: 0.95rem;
   background:
     radial-gradient(circle at 70% 22%, rgba(255, 255, 255, 0.9) 0 0.3rem, transparent 0.35rem),
-    linear-gradient(145deg, #dcedc8, #a5d6a7);
+    linear-gradient(145deg, var(--primitive-lime-100), #a5d6a7);
 }
 
 .lab-home__visual::after {
@@ -156,9 +156,9 @@
   left: calc(50% - 0.55rem);
   width: 1.1rem;
   height: 1.45rem;
-  border: 0.18rem solid #5d4037;
+  border: 0.18rem solid var(--color-seed-stroke);
   border-radius: 55% 45% 60% 40%;
-  background: #8d6e63;
+  background: var(--color-seed-fill);
   transform: rotate(26deg);
 }
 

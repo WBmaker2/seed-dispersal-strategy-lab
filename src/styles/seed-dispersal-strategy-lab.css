@@ -1,13 +1,49 @@
 :root {
-  --meadow-bg: #e8f5e9;
-  --meadow-soft: #c8e6c9;
-  --meadow-mid: #3d7a52;
-  --meadow-deep: #1a3d28;
-  --meadow-surface: #f4fbf5;
-  --meadow-ink: #1a3d28;
-  --meadow-shadow: 0 14px 32px rgba(26, 61, 40, 0.12);
+  /* Primitive palette: the only place where the base colors are defined. */
+  --primitive-meadow-50: #f4fbf5;
+  --primitive-meadow-100: #e8f5e9;
+  --primitive-meadow-200: #c8e6c9;
+  --primitive-meadow-600: #3d7a52;
+  --primitive-meadow-900: #1a3d28;
+  --primitive-lime-100: #dcedc8;
+  --primitive-lime-200: #c5e1a5;
+  --primitive-seed-500: #8d6e63;
+  --primitive-seed-700: #5d4037;
+  --primitive-cream-100: #fff8e7;
+  --primitive-cream-border: #e8d9a8;
+  --primitive-white: #fff;
+
+  /* Semantic layer: name colors by their job in the learner interface. */
+  --color-page-bg: var(--primitive-meadow-100);
+  --color-surface: var(--primitive-meadow-50);
+  --color-surface-soft: var(--primitive-meadow-200);
+  --color-accent: var(--primitive-meadow-600);
+  --color-accent-strong: var(--primitive-meadow-900);
+  --color-text: var(--primitive-meadow-900);
+  --color-text-body: #2e5a3d;
+  --color-text-muted: #5a6b52;
+  --color-feedback-text: #6b4a1a;
+  --color-feedback-surface: var(--primitive-cream-100);
+  --color-feedback-border: var(--primitive-cream-border);
+  --color-seed-fill: var(--primitive-seed-500);
+  --color-seed-stroke: var(--primitive-seed-700);
+
+  /* Component layer: shared geometry and interaction contracts. */
+  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+  --shadow-panel: 0 14px 32px rgba(26, 61, 40, 0.12);
+  --z-modal: 40;
   --touch-min: 44px;
-  --focus-ring: 3px solid var(--meadow-mid);
+  --focus-ring: 3px solid var(--color-accent);
+
+  /* Backward-compatible semantic aliases used by the existing style modules. */
+  --meadow-bg: var(--color-page-bg);
+  --meadow-soft: var(--color-surface-soft);
+  --meadow-mid: var(--color-accent);
+  --meadow-deep: var(--color-accent-strong);
+  --meadow-surface: var(--color-surface);
+  --meadow-ink: var(--color-text);
+  --meadow-shadow: var(--shadow-panel);
 }
 
 *,
@@ -25,11 +61,11 @@ body,
 body {
   margin: 0;
   font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  color: var(--meadow-ink);
+  color: var(--color-text);
   background:
-    radial-gradient(ellipse 120% 80% at 10% 0%, #dcedc8 0%, transparent 55%),
+    radial-gradient(ellipse 120% 80% at 10% 0%, var(--primitive-lime-100) 0%, transparent 55%),
     radial-gradient(ellipse 90% 70% at 90% 100%, var(--meadow-soft) 0%, transparent 50%),
-    linear-gradient(165deg, var(--meadow-bg) 0%, #f1f8e9 45%, var(--meadow-soft) 100%);
+    linear-gradient(165deg, var(--color-page-bg) 0%, #f1f8e9 45%, var(--color-surface-soft) 100%);
   line-height: 1.55;
 }
 
@@ -74,7 +110,7 @@ textarea:focus-visible,
 
 .lab-intro {
   margin: 0 0 1.75rem;
-  color: #2e5a3d;
+  color: var(--color-text-body);
 }
 
 .lab-actions {
@@ -94,7 +130,7 @@ textarea:focus-visible,
   border: 2px solid var(--meadow-mid);
   border-radius: 0.75rem;
   background: var(--meadow-mid);
-  color: #fff;
+  color: var(--primitive-white);
   font: inherit;
   font-weight: 700;
   font-size: 1.05rem;
@@ -107,7 +143,7 @@ textarea:focus-visible,
 .lab-button:hover {
   background: var(--meadow-deep);
   border-color: var(--meadow-deep);
-  color: #fff;
+  color: var(--primitive-white);
   box-shadow: var(--meadow-shadow);
   transform: translateY(-1px);
 }
@@ -204,7 +240,7 @@ textarea:focus-visible,
 .update-log-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -346,7 +382,7 @@ textarea:focus-visible,
 
 .seed-card__feedback {
   margin: 0;
-  color: #6b4a1a;
+  color: var(--color-feedback-text);
   font-weight: 600;
 }
 

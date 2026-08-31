@@ -221,7 +221,7 @@ function DispersalShell({
               />
             ) : (
               <p className="lab-feedback" role="status">
-                조건을 바꾸어 한 번 더 실행하면 결과를 비교하고 다음으로 갈 수 있어요.
+                조건을 바꿔 한 번 더 실행하면 두 결과를 비교할 수 있어요.
               </p>
             )}
           </div>
@@ -254,12 +254,18 @@ export function MissionPage() {
 
   if (!mission) {
     return (
-      <main className="lab-shell">
+      <main className="lab-shell lab-not-found">
+        <LabBrandMark />
         <h1 className="lab-title">미션을 찾을 수 없어요</h1>
         <p>주소의 미션 번호가 올바른지 확인해 주세요.</p>
-        <Link to="/" className="lab-button lab-button--cta">
-          시작 화면으로
-        </Link>
+        <div className="lab-actions">
+          <Link to="/" className="lab-button lab-button--cta gi-pulse">
+            시작 화면으로
+          </Link>
+          <Link to="/catalog" className="lab-button lab-button--ghost">
+            씨앗 도감으로
+          </Link>
+        </div>
       </main>
     )
   }

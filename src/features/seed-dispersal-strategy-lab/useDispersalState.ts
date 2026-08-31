@@ -256,6 +256,7 @@ export function useDispersalState(missionId: string) {
       return {
         ...prev,
         step,
+        feedback: null,
         pulseTarget: pulseForStep(step, mission.kind),
       }
     })

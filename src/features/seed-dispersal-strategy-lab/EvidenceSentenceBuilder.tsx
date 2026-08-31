@@ -28,7 +28,7 @@ const EXPECTED_SHAPE_BY_MODE: Record<DispersalMode, string> = {
 }
 
 const COMPARISON_OPTIONS = [
-  '평균 이동 거리와 분포 모양이 서로 다른 기준이기',
+  '거리는 얼마나 갔는지, 분포는 어떻게 모였는지를 나타내는 기준이기',
   '이동 거리가 길면 언제나 넓게 퍼지는 결과이기',
 ]
 

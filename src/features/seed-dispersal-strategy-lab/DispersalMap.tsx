@@ -165,6 +165,10 @@ export function DispersalMap({ result, habitatHint }: DispersalMapProps) {
         </p>
       )}
 
+      <p className="dispersal-map__model-note">
+        이 지도와 거리는 가상 실험에서 비교하기 위한 값이에요.
+      </p>
+
       {hint ? <p className="dispersal-map__hint">{hint}</p> : null}
     </section>
   )

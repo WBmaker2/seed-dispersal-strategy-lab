@@ -61,7 +61,7 @@ export const dispersalMissions: DispersalMission[] = [
   },
   {
     id: '4',
-    title: '꼬투리의 탄력이 세지면?',
+    title: '꼬투리가 더 세게 튕기면?',
     kind: 'dispersal',
     seedIds: ['popPod'],
     variableKey: 'podElasticity',
@@ -74,7 +74,7 @@ export const dispersalMissions: DispersalMission[] = [
     },
     acceptedComparisons: ['mode:pod', 'zone:podGarden'],
     evidencePrompts: [
-      '꼬투리 탄력이 달라지면 씨앗이 튕겨 나가는 거리는 어떻게 변하나요?',
+      '꼬투리가 튕기는 힘이 달라지면 씨앗이 가는 거리는 어떻게 변하나요?',
       '한 곳으로 모이나요, 여러 곳으로 퍼지나요?',
     ],
   },

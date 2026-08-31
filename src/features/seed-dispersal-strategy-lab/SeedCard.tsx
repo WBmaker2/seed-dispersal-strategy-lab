@@ -67,11 +67,13 @@ export function SeedCard({
         {seed.name}
       </h2>
 
-      <ul className="seed-card__clues">
-        {seed.shapeClues.map((clue) => (
-          <li key={clue}>{clue}</li>
-        ))}
-      </ul>
+      {cluesOpen ? (
+        <ul className="seed-card__clues">
+          {seed.shapeClues.map((clue) => (
+            <li key={clue}>{clue}</li>
+          ))}
+        </ul>
+      ) : null}
 
       {!cluesOpen ? (
         <button

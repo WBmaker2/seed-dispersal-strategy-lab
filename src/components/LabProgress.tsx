@@ -17,7 +17,7 @@ export function LabProgress({
   const currentIndex = steps.findIndex((step) => step.id === currentStep)
 
   return (
-    <nav className="lab-progress" aria-label="미션 진행 단계">
+    <nav className="lab-progress" aria-label="학습 단계">
       <ol aria-label="미션 진행 단계">
         {steps.map((step, index) => {
           const current = step.id === currentStep

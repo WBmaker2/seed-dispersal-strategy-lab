@@ -94,7 +94,7 @@ export function StrategyReport({
           <dd>{distributionLabel(payload.result.distribution)}</dd>
         </div>
         <div>
-          <dt>도착 지대</dt>
+          <dt>도착한 곳</dt>
           <dd>{formatZones(payload.result.landingZones)}</dd>
         </div>
       </dl>

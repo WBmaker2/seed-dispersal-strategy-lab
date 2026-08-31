@@ -1,6 +1,6 @@
 export function LabBrandMark() {
   return (
-    <div className="lab-brand" aria-label="씨앗 이동 전략실">
+    <div className="lab-brand">
       <svg
         className="lab-brand__icon"
         viewBox="0 0 32 32"

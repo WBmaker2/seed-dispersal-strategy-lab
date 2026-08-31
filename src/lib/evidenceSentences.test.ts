@@ -13,7 +13,7 @@ const expected: EvidenceExpectedValues = {
   distribution: '한 방향',
   seed: '물주머니',
   condition2: '물 흐름 빠름',
-  comparison: '평균 이동 거리와 분포 모양이 서로 다른 기준이기',
+  comparison: '거리는 얼마나 갔는지, 분포는 어떻게 모였는지를 나타내는 기준이기',
 }
 
 function selections(overrides: Partial<EvidenceSelections> = {}): EvidenceSelections {

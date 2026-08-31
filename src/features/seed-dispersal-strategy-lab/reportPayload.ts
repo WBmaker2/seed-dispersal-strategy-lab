@@ -60,7 +60,7 @@ export function formatReportText(payload: StrategyReportPayload): string {
     `평균 거리: ${payload.result.meanDistanceUnits}칸`,
     `최대 거리: ${payload.result.maxDistanceUnits}칸`,
     `분포: ${distributionLabel(payload.result.distribution)}`,
-    `도착 지대: ${formatZones(payload.result.landingZones)}`,
+    `도착한 곳: ${formatZones(payload.result.landingZones)}`,
     '',
     '근거 문장:',
     ...payload.sentences.map((s) => `- ${s}`),

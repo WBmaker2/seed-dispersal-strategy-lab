@@ -28,4 +28,8 @@ export const changelog: ChangelogEntry[] = [
     date: '2026-08-24',
     body: 'GitHub Pages 공개 배포와 직접 링크에 안정적인 화면 이동 방식 적용',
   },
+  {
+    date: '2026-08-31',
+    body: '모바일 근거 작성 화면 복구, 도감 단서 단계화, 학습자 문구·결과 안내·접근성 이름 개선',
+  },
 ]

@@ -55,7 +55,7 @@ export const CONDITION_KEY_LABELS: Record<keyof DispersalCondition, string> = {
   windDirection: '바람 방향',
   waterFlow: '물 흐름',
   animalPath: '동물 길',
-  podElasticity: '꼬투리 탄성',
+  podElasticity: '꼬투리가 튕기는 힘',
   obstacleLevel: '장애물',
 }
 

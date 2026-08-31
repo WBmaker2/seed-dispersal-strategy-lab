@@ -59,14 +59,14 @@ export function ResultComparison({ runs }: ResultComparisonProps) {
     >
       <div className="result-comparison__scroll">
         <table className="result-comparison__table">
-          <caption className="sr-only">실행별 거리·분포·도착 지대</caption>
+          <caption className="sr-only">실행별 거리·분포·도착한 곳</caption>
           <thead>
             <tr>
               <th scope="col">실행</th>
               <th scope="col">평균</th>
               <th scope="col">최대</th>
               <th scope="col">분포</th>
-              <th scope="col">도착 지대</th>
+              <th scope="col">도착한 곳</th>
             </tr>
           </thead>
           <tbody>

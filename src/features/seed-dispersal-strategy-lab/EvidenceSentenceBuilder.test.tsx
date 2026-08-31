@@ -63,7 +63,7 @@ describe('EvidenceSentenceBuilder', () => {
       '평균 거리': '8칸',
       '분포 모양': '한 방향',
       '거리와 분포가 다른 이유':
-        '평균 이동 거리와 분포 모양이 서로 다른 기준이기',
+        '거리는 얼마나 갔는지, 분포는 어떻게 모였는지를 나타내는 기준이기',
       '씨앗 이름': '물주머니',
       '관찰 조건': conditionText,
     }
@@ -79,7 +79,7 @@ describe('EvidenceSentenceBuilder', () => {
     const [sentences, ready] = lastCall
     expect(ready).toBe(true)
     expect(sentences).toHaveLength(4)
-    expect(sentences[2]).toContain('서로 다른 기준이기')
+    expect(sentences[2]).toContain('거리는 얼마나 갔는지')
     expect(screen.getByRole('status')).toHaveTextContent('네 개를 완성했어요')
   })
 })

@@ -15,7 +15,7 @@ export const feedbackRules: Record<FeedbackSituation, string> = {
   distanceOnly:
     '가장 멀리 간 씨앗뿐 아니라 어느 곳에 모였는지도 살펴보세요.',
   explosionWording:
-    '이 앱에서는 꼬투리의 탄성으로 씨앗이 튕긴다고 말해요.',
+    '이 앱에서는 꼬투리가 튕기는 힘으로 씨앗이 이동한다고 말해요.',
   overgeneralization:
     '이 결과는 이 가상 씨앗과 조건에서 관찰한 결과예요.',
   goodEvidence:

@@ -149,7 +149,7 @@
 }
 
 .dispersal-map__seed {
-  fill: #5d4037;
+  fill: var(--color-seed-stroke);
   opacity: 0;
   animation: dispersal-seed-in 0.5s ease forwards;
 }
@@ -255,6 +255,15 @@
   color: #2e5a3d;
 }
 
+.dispersal-map__model-note {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(232, 245, 233, 0.7);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
 .dispersal-map__stats p {
   margin: 0 0 0.25rem;
   font-weight: 600;
@@ -342,6 +351,7 @@
 .evidence-builder {
   display: grid;
   gap: 0.85rem;
+  min-width: 0;
   padding: 1rem;
   border-radius: 1rem;
   background: rgba(232, 245, 233, 0.55);
@@ -355,12 +365,16 @@
 
 .evidence-builder__sentence {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   line-height: 1.7;
 }
 
 .evidence-builder__select {
   min-height: var(--touch-min);
   max-width: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   margin: 0 0.15rem;
   padding: 0.35rem 0.55rem;
   border-radius: 0.55rem;

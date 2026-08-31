@@ -129,7 +129,7 @@ export const dispersalResults: Record<string, DispersalResult[]> = {
       distribution: 'cluster',
       landingZones: ['zone:podGarden'],
       explanation:
-        '꼬투리 탄력이 낮으면 씨앗이 화단 가까이에서 살짝만 튕겨요.',
+        '꼬투리가 튕기는 힘이 약하면 씨앗이 화단 가까이에서 살짝만 튕겨요.',
     }),
     result('popPod', { ...m4Base, podElasticity: 'medium' }, {
       meanDistanceUnits: 3,
@@ -137,7 +137,7 @@ export const dispersalResults: Record<string, DispersalResult[]> = {
       distribution: 'wide',
       landingZones: ['zone:podGarden'],
       explanation:
-        '꼬투리 탄력이 보통이면 씨앗이 화단 주변으로 더 멀리 튕겨 나가요.',
+        '꼬투리가 튕기는 힘이 보통이면 씨앗이 화단 주변으로 더 멀리 튕겨 나가요.',
     }),
     result('popPod', { ...m4Base, podElasticity: 'high' }, {
       meanDistanceUnits: 5,
@@ -145,7 +145,7 @@ export const dispersalResults: Record<string, DispersalResult[]> = {
       distribution: 'multiPoint',
       landingZones: ['zone:podGarden'],
       explanation:
-        '꼬투리 탄력이 높으면 씨앗이 여러 지점으로 튕겨 화단 곳곳에 떨어져요.',
+        '꼬투리가 튕기는 힘이 강하면 씨앗이 여러 지점으로 튕겨 화단 곳곳에 떨어져요.',
     }),
   ],
   '5': [
@@ -179,7 +179,7 @@ export const dispersalResults: Record<string, DispersalResult[]> = {
       distribution: 'wide',
       landingZones: ['zone:podGarden'],
       explanation:
-        '보통 탄력의 꼬투리가 씨앗을 튕겨 화단 주변에 퍼뜨려요.',
+        '보통 힘으로 튕기는 꼬투리가 씨앗을 화단 주변에 퍼뜨려요.',
     }),
   ],
 }

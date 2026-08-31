@@ -175,6 +175,7 @@ describe('useDispersalState', () => {
     })
     expect(result.current.step).toBe('evidence')
     expect(result.current.pulseTarget).toBe('evidence')
+    expect(result.current.feedback).toBeNull()
 
     act(() => {
       result.current.nextStep()

@@ -3,7 +3,7 @@ import { LabBrandMark } from '../components/LabBrandMark'
 import { UpdateLogButton } from '../components/UpdateLogButton'
 
 const CONCEPT =
-  '씨앗이 부모 식물에서 다른 곳으로 이동하면 새로운 장소에서 자랄 기회가 생길 수 있습니다.'
+  '씨앗은 부모 식물에서 떨어져 다른 곳으로 이동해요. 새로운 곳에서 자랄 기회가 생길 수 있어요.'
 
 export function HomePage() {
   return (
@@ -12,9 +12,8 @@ export function HomePage() {
       <h1 className="lab-title">씨앗 이동 전략실</h1>
       <p className="lab-concept">{CONCEPT}</p>
       <p className="lab-intro">
-        여기는 네 계절 씨앗 연구소의 가상 전략실입니다. 씨앗 모양을 관찰하고,
-        바람·물·동물·탄성 꼬투리 이동을 비교하며 새로운 장소에 닿는 전략을
-        생각해 봅니다.
+        이곳은 씨앗 이동을 가상으로 시험하는 연구실이에요. 씨앗 모양을 보고
+        바람·물·동물·꼬투리의 이동을 비교해 봐요.
       </p>
       <section className="lab-home__hero" aria-label="오늘의 연구 질문">
         <div className="lab-home__visual" aria-hidden="true">
@@ -26,7 +25,7 @@ export function HomePage() {
         <div className="lab-home__question">
           <p className="lab-home__eyebrow">오늘의 연구 질문</p>
           <h2>가장 멀리 간 씨앗이 가장 넓게 퍼졌을까요?</h2>
-          <p>거리와 분포 모양을 함께 관찰하면 씨앗의 전략이 더 잘 보여요.</p>
+          <p>얼마나 멀리 갔는지와 씨앗이 모인 모양을 함께 살펴봐요.</p>
         </div>
       </section>
       <div className="lab-actions">

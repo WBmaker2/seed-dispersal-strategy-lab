@@ -38,8 +38,8 @@ export function CatalogPage() {
       <LabProgress steps={CATALOG_PROGRESS_STEPS} currentStep="catalog" />
       <h1 className="lab-title">씨앗 이동 방식 도감</h1>
       <p className="lab-intro">
-        모양 단서를 살펴본 뒤 이동 방식을 연결해 보세요. 네 장의 카드를 모두
-        맞추면 첫 번째 미션으로 갈 수 있어요.
+        씨앗 모양 단서를 보고, 어떤 방법으로 이동할지 골라 보세요. 네 카드를
+        모두 맞히면 미션 1로 갈 수 있어요.
       </p>
 
       <div className="lab-catalog__cards">
